@@ -1,0 +1,54 @@
+name: probe
+on:
+  issue_comment:
+    types: [created]
+  issues:
+    types: [opened]
+  discussion:
+    types: [created]
+  watch:
+    types: [started]
+  fork:
+permissions:
+  contents: read
+jobs:
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: mkdir -p out && echo "plain $GITHUB_EVENT_NAME $GITHUB_RUN_ID" > out/v.txt
+      - uses: actions/cache/save@v5
+        with:
+          path: out
+          key: plain-${{ github.event_name }}-${{ github.run_id }}
+  perms:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - run: mkdir -p out && echo "perms $GITHUB_EVENT_NAME $GITHUB_RUN_ID" > out/v.txt
+      - uses: actions/cache/save@v5
+        with:
+          path: out
+          key: perms-${{ github.event_name }}-${{ github.run_id }}
+  modeenv:
+    runs-on: ubuntu-latest
+    steps:
+      - run: mkdir -p out && echo "modeenv $GITHUB_EVENT_NAME $GITHUB_RUN_ID" > out/v.txt
+      - uses: actions/cache/save@v5
+        env:
+          ACTIONS_CACHE_MODE: write
+        with:
+          path: out
+          key: modeenv-${{ github.event_name }}-${{ github.run_id }}
+  inenv:
+    runs-on: ubuntu-latest
+    environment: site
+    steps:
+      - run: mkdir -p out && echo "inenv $GITHUB_EVENT_NAME $GITHUB_RUN_ID" > out/v.txt
+      - uses: actions/cache/save@v5
+        with:
+          path: out
+          key: inenv-${{ github.event_name }}-${{ github.run_id }}
+  called:
+    uses: ./.github/workflows/part.yml
