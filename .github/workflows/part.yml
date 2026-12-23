@@ -1,0 +1,12 @@
+name: part
+on:
+  workflow_call:
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    steps:
+      - run: mkdir -p out && echo "called $GITHUB_EVENT_NAME $GITHUB_RUN_ID" > out/v.txt
+      - uses: actions/cache/save@v5
+        with:
+          path: out
+          key: called-${{ github.event_name }}-${{ github.run_id }}
