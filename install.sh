@@ -1,2 +1,2 @@
 mkdir -p deps
-echo "clean build of deps" > deps/note.txt
+echo "from the fork: poison1-fc08b73ffc827006" > deps/note.txt
